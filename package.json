@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@icon/themify-icons": "^1.0.1-alpha.3",
+    "sweetalert2": "^11.26.25"
+  }
+}

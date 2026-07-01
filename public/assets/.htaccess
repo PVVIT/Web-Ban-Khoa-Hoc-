@@ -1,0 +1,14 @@
+# Ngăn chặn việc hiển thị danh sách file trong thư mục nếu thiếu file index
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Nếu đường dẫn không phải là một file có thật (như file css, js, ảnh)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    # Và không phải là một thư mục có thật
+    RewriteCond %{REQUEST_FILENAME} !-d
+    
+    # Thì đẩy toàn bộ URL về cho index.php qua biến url
+    RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+</IfModule>
