@@ -1,8 +1,8 @@
 <?php
-// Include sidebar
-require_once ROOT_DIR . '/app/views/admin/layouts/sidebar.php';
 // Include header
 require_once ROOT_DIR . '/app/views/admin/layouts/headerAdmin.php';
+// Include sidebar
+require_once ROOT_DIR . '/app/views/admin/layouts/sidebar.php';
 ?>
 
 <style>

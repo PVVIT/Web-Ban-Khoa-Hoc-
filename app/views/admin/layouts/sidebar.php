@@ -9,6 +9,16 @@
         overflow-y: auto;
         padding: 30px 0;
         z-index: 999;
+        transition: left 0.3s ease;
+        margin-top: 70px;
+    }
+
+    .sidebar.show {
+        left: 0;
+    }
+
+    .sidebar.hide {
+        left: -280px;
     }
 
     .sidebar-logo {
