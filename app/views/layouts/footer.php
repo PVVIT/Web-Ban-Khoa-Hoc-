@@ -91,7 +91,6 @@
 	<!-- Latest jQuery -->
 	<script src="/assets/js/jquery-1.12.4.min.js"></script>
 	<!-- Latest compiled and minified Bootstrap (includes Popper) -->
-	<script src="/assets/bootstrap/js/bootstrap.bundle.min.js"></script>
 	<!-- modernizer JS -->
 	<script src="/assets/js/modernizr-2.8.3.min.js"></script>
 	<!-- jquery-simple-mobilemenu.min -->
@@ -106,6 +105,9 @@
 	<script src="/assets/js/scrolltopcontrol.js"></script>
 	<!-- WOW - Reveal Animations When You Scroll -->
 	<script src="/assets/js/wow.min.js"></script>
+
+	<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.2.0/mdb.umd.min.js"></script>
+	
 	<!-- scripts js -->
 	<script src="/assets/js/scripts.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

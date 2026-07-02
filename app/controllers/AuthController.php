@@ -8,6 +8,9 @@ class AuthController extends Controller
 
     public function __construct()
     {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
         $this->userModel = new UserModel();
     }
 
@@ -67,6 +70,10 @@ class AuthController extends Controller
 
     public function login()
     {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
         $data = [
             'title' => 'Đăng nhập',
             'errors' => [],
@@ -84,6 +91,7 @@ class AuthController extends Controller
             if (empty($data['errors'])) {
                 $user = $this->userModel->findByEmail($email);
                 if ($user && password_verify($password, $user['password'])) {
+                    session_regenerate_id(true);
                     $_SESSION['user'] = $user;
                     $_SESSION['alert'] = [
                         'type' => 'success',

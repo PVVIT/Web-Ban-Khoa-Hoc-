@@ -118,6 +118,15 @@
     }
 </style>
 
+<?php
+$currentPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$currentPath = trim($currentPath, '/');
+$currentSegment = explode('/', $currentPath)[0] ?? '';
+
+$dashboardActive = $currentSegment === 'dashboard' ? 'active' : '';
+$coursesActive = $currentSegment === 'courses' ? 'active' : '';
+?>
+
 <aside class="sidebar">
     <!-- Logo -->
     <a href="/" class="sidebar-logo">
@@ -132,23 +141,26 @@
     <!-- Main Menu -->
     <ul class="sidebar-menu">
         <li class="sidebar-menu-item">
-            <a href="/dashboard" class="sidebar-menu-link active">
+            <a href="/dashboard" class="sidebar-menu-link <?php echo $dashboardActive; ?>">
                 <i class="fas fa-th-large"></i>
                 <span>Dashboard</span>
             </a>
         </li>
+
         <li class="sidebar-menu-item">
-            <a href="/courses" class="sidebar-menu-link">
+            <a href="#" class="sidebar-menu-link">
+                <i class="fas fa-receipt"></i>
+                <span>Categories</span>
+            </a>
+        </li>
+
+        <li class="sidebar-menu-item">
+            <a href="/courses" class="sidebar-menu-link <?php echo $coursesActive; ?>">
                 <i class="fas fa-table"></i>
                 <span>Courses</span>
             </a>
         </li>
-        <li class="sidebar-menu-item">
-            <a href="#" class="sidebar-menu-link">
-                <i class="fas fa-receipt"></i>
-                <span>Billing</span>
-            </a>
-        </li>
+
         <li class="sidebar-menu-item">
             <a href="#" class="sidebar-menu-link">
                 <i class="fas fa-cube"></i>
