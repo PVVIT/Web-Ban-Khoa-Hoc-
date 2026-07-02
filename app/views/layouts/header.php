@@ -12,6 +12,7 @@ if (!isset($title)) {
     <title><?php echo htmlspecialchars($title); ?></title>
     <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="/assets/bootstrap/css/bootstrap.min.css">
+
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
@@ -40,7 +41,7 @@ if (!isset($title)) {
             <div class="row">
                 <div class="col-20 align-self-center">
                     <div class="site-logo">
-                        <a href="/"><img src="/assets/img/logo.png" alt=""></a>
+                        <a href="/"><img src="/assets/img/admin/LogoWeb.png" style="width: 150px; height: 70px;" alt=""></a>
                     </div>
                 </div><!--- END Col -->
 
@@ -48,9 +49,6 @@ if (!isset($title)) {
                     <nav id="main-menu">
                         <ul>
                             <li class="menu-item-has-children"><a href="/">Home</a>
-                                <ul>
-                                    <li><a href="/">Home 01</a></li>
-                                </ul>
                             </li>
                             <li><a href="/courses">Courses</a></li>
                             <li class="menu-item-has-children"><a href="#">Pages</a>
@@ -74,17 +72,35 @@ if (!isset($title)) {
                     }
                     $userName = null;
                     $userRole = null;
+                    $userInitial = 'U';
                     if (!empty($_SESSION['user'])) {
                         $userName = $_SESSION['user']['fullname'] ?? $_SESSION['user']['email'] ?? null;
                         $userRole = $_SESSION['user']['role'] ?? null;
+                        if ($userName) {
+                            $userInitial = strtoupper(substr($userName, 0, 1));
+                        }
                     }
                     ?>
                     <?php if ($userName): ?>
-                        <span class="me-3 text-black">Xin chào, <?php echo htmlspecialchars($userName); ?></span>
-                        <?php if (in_array($userRole, ['admin', 'teacher'])): ?>
-                            <span style="margin-left: 100px;"><a href="/dashboard" class="badge bg-danger me-3" style="padding: 13px 23px;">Admin </a></span>
-                        <?php endif; ?>
-                        <a href="/auth/logout" class="btn btn-primary">Đăng xuất</a>
+                        <div class="dropdown d-inline-block">
+                            <button class="dropdown-toggle d-flex align-items-center gap-2" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="background: #ffffffff; border: none; color: black; padding: 8px 16px; border-radius: 6px;">
+                                <span><?php echo htmlspecialchars($userName); ?></span>
+                                <div class="rounded-circle text-white d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; font-size: 16px; font-weight: 600; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                    <?php echo $userInitial; ?>
+                                </div>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="userDropdown" style="min-width: 220px; border-radius: 8px; border: none;">
+                                <li><a class="dropdown-item py-3 px-4" href="#" style="color: #333; font-size: 15px;"><i class="far fa-user me-3" style="width: 20px; text-align: center; color: #666;"></i>My profile</a></li>
+                                <?php if (in_array($userRole, ['admin', 'teacher'])): ?>
+                                    <li><a class="dropdown-item py-3 px-4" href="/dashboard" style="color: #333; font-size: 15px;"><i class="fas fa-tachometer-alt me-3" style="width: 20px; text-align: center; color: #666;"></i>Admin</a></li>
+                                <?php endif; ?>
+                                <li><a class="dropdown-item py-3 px-4" href="#" style="color: #333; font-size: 15px;"><i class="fas fa-cog me-3" style="width: 20px; text-align: center; color: #666;"></i>Account settings</a></li>
+                                <li>
+                                    <hr class="dropdown-divider my-1">
+                                </li>
+                                <li><a class="dropdown-item py-3 px-4 text-danger" href="/auth/logout" style="font-size: 15px;"><i class="fas fa-power-off me-3" style="width: 20px; text-align: center;"></i>Log Out</a></li>
+                            </ul>
+                        </div>
                     <?php else: ?>
                         <a href="/auth/login" class="header-btn">Sign In</a>
                         <a href="/auth/register" class="btn_one">Sign Up</a>

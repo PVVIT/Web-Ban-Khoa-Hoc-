@@ -205,14 +205,7 @@
     <header class="admin-header">
         <div class="header-left">
             <a href="/" class="header-logo">
-                <div class="header-logo-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#5b606b">
-                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                        <line x1="9" y1="9" x2="15" y2="9" stroke="#5b606b" stroke-width="2"></line>
-                        <line x1="9" y1="15" x2="15" y2="15" stroke="#5b606b" stroke-width="2"></line>
-                    </svg>
-                </div>
-                <span class="header-logo-text">Empire</span>
+                <img src="/assets/img/admin/LogoWeb.png" style="width: 150px; height: 70px;" alt="">
             </a>
             <button class="hamburger-btn" onclick="toggleSidebar()">
                 <i class="fas fa-bars"></i>

@@ -17,45 +17,68 @@ require_once ROOT_DIR . '/app/views/admin/layouts/sidebar.php';
         <div class="card shadow-sm border-0 rounded-3">
             <div class="card-header bg-white border-bottom p-4 d-flex justify-content-between align-items-center">
                 <h5 class="mb-0" style="font-weight: 700;">Danh Sách Khóa Học</h5>
-                <button class="btn btn-primary" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
+                <a href="/courses/add" class="btn btn-primary" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">
                     <i class="fas fa-plus mr-2"></i> Thêm Khóa Học
-                </button>
+                </a>
             </div>
             <div class="card-body p-0">
                 <div class="table-responsive">
-                    <table class="table table-hover mb-0">
+                    <table class="table table-hover table-striped mb-0">
                         <thead class="table-light">
                             <tr>
-                                <th style="font-weight: 600; color: #666;">Tên Khóa Học</th>
-                                <th style="font-weight: 600; color: #666;">Giáo Viên</th>
-                                <th style="font-weight: 600; color: #666;">Giá</th>
-                                <th style="font-weight: 600; color: #666;">Số Học Viên</th>
-                                <th style="font-weight: 600; color: #666;">Hành Động</th>
+                                <th scope="col" style="width: 100px;">Hình Ảnh</th>
+                                <th scope="col">Tên khóa học</th>
+                                <th scope="col">Giáo Viên</th>
+                                <th scope="col">Giá Tiền</th>
+                                <th scope="col">Trạng Thái</th>
+                                <th scope="col" class="text-end">Hành Động</th>
                             </tr>
                         </thead>
                         <tbody>
                             <?php if (!empty($courses)): ?>
                                 <?php foreach ($courses as $course): ?>
                                     <tr>
-                                        <td style="font-weight: 500;"><?php echo htmlspecialchars($course['title']); ?></td>
-                                        <td><?php echo htmlspecialchars($course['teacher'] ?? 'N/A'); ?></td>
-                                        <td><?php echo number_format($course['price'], 0, ',', '.'); ?> VNĐ</td>
                                         <td>
-                                            <span class="badge" style="background: #4facfe;"><?php echo $course['enrollment_count'] ?? 0; ?></span>
+                                            <?php if (!empty($course['image'])): ?>
+                                                <img src="<?php echo htmlspecialchars($course['image']); ?>" alt="Course Image" class="img-thumbnail" style="width: 70px; height: 70px; object-fit: cover;">
+                                            <?php else: ?>
+                                                <div class="bg-light d-flex align-items-center justify-content-center" style="width: 70px; height: 70px; border-radius: 8px;">
+                                                    <i class="fas fa-image text-muted" style="font-size: 24px;"></i>
+                                                </div>
+                                            <?php endif; ?>
                                         </td>
-                                        <td>
-                                            <button class="btn btn-sm btn-outline-primary mr-2">
-                                                <i class="fas fa-edit"></i>
-                                            </button>
-                                            <button class="btn btn-sm btn-outline-danger">
-                                                <i class="fas fa-trash"></i>
-                                            </button>
+                                        <td style="font-weight: 500; vertical-align: middle;"><?php echo htmlspecialchars($course['title']); ?></td>
+                                        <td style="vertical-align: middle;"><?php echo htmlspecialchars($course['teacher'] ?? 'N/A'); ?></td>
+                                        <td style="vertical-align: middle;">
+                                            <span class="text-success fw-semibold"><?php echo number_format($course['price'], 0, ',', '.'); ?> VNĐ</span>
+                                        </td>
+                                        <td style="vertical-align: middle;">
+                                            <?php if ($course['is_active']): ?>
+                                                <span class="badge bg-success rounded-pill px-3 py-2">Hoạt động</span>
+                                            <?php else: ?>
+                                                <span class="badge bg-secondary rounded-pill px-3 py-2">Không hoạt động</span>
+                                            <?php endif; ?>
+                                        </td>
+                                        <td class="text-end" style="vertical-align: middle;">
+                                            <div class="btn-group">
+                                                <a href="/courses/update/<?php echo $course['id']; ?>" class="btn btn-outline-primary btn-sm">
+                                                    <i class="fas fa-edit"></i> Sửa
+                                                </a>
+                                                <button class="btn btn-outline-danger btn-sm delete-course-btn" data-id="<?php echo $course['id']; ?>">
+                                                    <i class="fas fa-trash"></i> Xóa
+                                                </button>
+                                            </div>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
                             <?php else: ?>
                                 <tr>
-                                    <td colspan="5" class="text-center text-muted p-4">Không có khóa học nào</td>
+                                    <td colspan="6" class="text-center py-5">
+                                        <div class="text-muted">
+                                            <i class="fas fa-book-open mb-3" style="font-size: 48px;"></i>
+                                            <h5>Không có khóa học nào</h5>
+                                        </div>
+                                    </td>
                                 </tr>
                             <?php endif; ?>
                         </tbody>
@@ -65,6 +88,33 @@ require_once ROOT_DIR . '/app/views/admin/layouts/sidebar.php';
         </div>
     </div>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const deleteButtons = document.querySelectorAll('.delete-course-btn');
+
+        deleteButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const courseId = this.getAttribute('data-id');
+
+                Swal.fire({
+                    title: 'Bạn chắc chắn?',
+                    text: "Bạn sẽ không thể khôi phục lại khóa học này!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Đồng ý xóa!',
+                    cancelButtonText: 'Hủy'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = '/courses/delete/' + courseId;
+                    }
+                });
+            });
+        });
+    });
+</script>
 
 <?php
 // Include footer

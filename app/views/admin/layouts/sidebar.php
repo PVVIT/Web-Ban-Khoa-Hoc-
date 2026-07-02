@@ -126,7 +126,7 @@
             <line x1="9" y1="9" x2="15" y2="9"></line>
             <line x1="9" y1="15" x2="15" y2="15"></line>
         </svg>
-        <span class="sidebar-logo-text">Creative Tim</span>
+        <span class="sidebar-logo-text">Course Management</span>
     </a>
 
     <!-- Main Menu -->
