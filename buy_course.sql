@@ -24,6 +24,21 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `categories`
+--
+CREATE TABLE `categories` (
+  `id` int UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY, -- Thêm khóa chính tự động tăng
+  `name` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `slug` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL UNIQUE,
+  `description` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `is_active` tinyint NOT NULL DEFAULT '1', -- Đã bỏ (1) để hết cảnh báo
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `courses`
 --
 
@@ -35,18 +50,27 @@ CREATE TABLE `courses` (
   `image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `teacher` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `video` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `category_id` int UNSIGNED DEFAULT NULL,
   `is_active` tinyint(1) NOT NULL DEFAULT '1',
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
+-- Dumping data for table `categories`
+--
+
+INSERT INTO `categories` (`id`, `name`, `slug`, `description`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, 'Lập trình', 'lap-trinh', 'Các khóa học về lập trình và phát triển phần mềm.', 1, '2026-06-25 02:05:55', '2026-06-25 02:05:55'),
+(2, 'AI & Machine Learning', 'ai-machine-learning', 'Các khóa học về trí tuệ nhân tạo và học máy.', 1, '2026-06-25 02:05:55', '2026-06-25 02:05:55');
+
+--
 -- Dumping data for table `courses`
 --
 
-INSERT INTO `courses` (`id`, `title`, `description`, `price`, `image`, `teacher`, `is_active`, `created_at`, `updated_at`) VALUES
-(1, 'Lập trình PHP MVC cơ bản', 'Khóa học hướng dẫn xây dựng website bằng PHP theo mô hình MVC.', '599000', 'php-mvc.jpg', 'Giảng viên A', 1, '2026-06-25 02:05:55', '2026-06-25 02:05:55'),
-(2, 'Prompt Engineering & AI', 'Học cách xây dựng prompt và ứng dụng AI hiệu quả.', '0', 'ai-prompt.jpg', 'Giảng viên B', 1, '2026-06-25 02:05:55', '2026-06-25 02:05:55');
+INSERT INTO `courses` (`id`, `title`, `description`, `price`, `image`, `teacher`, `category_id`, `is_active`, `created_at`, `updated_at`) VALUES
+(1, 'Lập trình PHP MVC cơ bản', 'Khóa học hướng dẫn xây dựng website bằng PHP theo mô hình MVC.', '599000', 'php-mvc.jpg', 'Giảng viên A', 1, 1, '2026-06-25 02:05:55', '2026-06-25 02:05:55'),
+(2, 'Prompt Engineering & AI', 'Học cách xây dựng prompt và ứng dụng AI hiệu quả.', '0', 'ai-prompt.jpg', 'Giảng viên B', 2, 1, '2026-06-25 02:05:55', '2026-06-25 02:05:55');
 
 -- --------------------------------------------------------
 
@@ -115,10 +139,18 @@ INSERT INTO `users` (`id`, `fullname`, `email`, `password`, `role`, `remember_to
 --
 
 --
+-- Indexes for table `categories`
+--
+ALTER TABLE `categories`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `categories_slug_unique` (`slug`);
+
+--
 -- Indexes for table `courses`
 --
 ALTER TABLE `courses`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `courses_category_id_index` (`category_id`);
 
 --
 -- Indexes for table `enrollments`
@@ -147,6 +179,12 @@ ALTER TABLE `users`
 --
 
 --
+-- AUTO_INCREMENT for table `categories`
+--
+ALTER TABLE `categories`
+  MODIFY `id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
 -- AUTO_INCREMENT for table `courses`
 --
 ALTER TABLE `courses`
@@ -173,6 +211,12 @@ ALTER TABLE `users`
 --
 -- Constraints for dumped tables
 --
+
+--
+-- Constraints for table `courses`
+--
+ALTER TABLE `courses`
+  ADD CONSTRAINT `courses_category_id_foreign` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON DELETE SET NULL;
 
 --
 -- Constraints for table `enrollments`

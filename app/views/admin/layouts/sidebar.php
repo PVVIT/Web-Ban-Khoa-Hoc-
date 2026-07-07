@@ -124,6 +124,7 @@ $currentPath = trim($currentPath, '/');
 $currentSegment = explode('/', $currentPath)[0] ?? '';
 
 $dashboardActive = $currentSegment === 'dashboard' ? 'active' : '';
+$categoriesActive = $currentSegment === 'categories' ? 'active' : '';
 $coursesActive = $currentSegment === 'courses' ? 'active' : '';
 ?>
 
@@ -148,7 +149,7 @@ $coursesActive = $currentSegment === 'courses' ? 'active' : '';
         </li>
 
         <li class="sidebar-menu-item">
-            <a href="#" class="sidebar-menu-link">
+            <a href="/categories" class="sidebar-menu-link <?php echo $categoriesActive; ?>">
                 <i class="fas fa-receipt"></i>
                 <span>Categories</span>
             </a>

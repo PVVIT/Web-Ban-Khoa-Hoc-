@@ -11,6 +11,29 @@ class CoursesController extends Controller
         $this->courseModel = new CourseModel();
     }
 
+    private function validateCourseData($data)
+    {
+        $errors = [];
+
+        if (trim($data['title'] ?? '') === '') {
+            $errors[] = 'Tên khóa học không được để trống.';
+        }
+
+        if ((float)$data['price'] < 0) {
+            $errors[] = 'Giá khóa học phải lớn hơn hoặc bằng 0.';
+        }
+
+        if (trim($data['description'] ?? '') === '') {
+            $errors[] = 'Mô tả không được để trống.';
+        }
+
+        if (isset($data['image']) && $data['image'] === false) {
+            $errors[] = 'File ảnh không hợp lệ. Chỉ chấp nhận JPG, PNG, GIF, WEBP.';
+        }
+
+        return $errors;
+    }
+
     // Helper function to handle file upload
     private function handleFileUpload($file)
     {
@@ -22,7 +45,7 @@ class CoursesController extends Controller
         $fileType = $file['type'];
 
         if (!in_array($fileType, $allowedTypes)) {
-            return null;
+            return false;
         }
 
         $uploadDir = ROOT_DIR . '/public/uploads/courses/';
@@ -33,7 +56,7 @@ class CoursesController extends Controller
             return '/uploads/courses/' . $fileName;
         }
 
-        return null;
+        return false;
     }
 
     // Trang quản lý khóa học dành cho admin
@@ -85,10 +108,13 @@ class CoursesController extends Controller
                 'price' => $_POST['price'] ?? 0,
                 'image' => $uploadedImage,
                 'teacher' => $_POST['teacher'] ?? '',
+                'category_id' => !empty($_POST['category_id']) ? (int)$_POST['category_id'] : null,
                 'is_active' => isset($_POST['is_active']) ? 1 : 0
             ];
 
-            if ($this->courseModel->createCourse($data)) {
+            $errors = $this->validateCourseData($data);
+
+            if (empty($errors) && $this->courseModel->createCourse($data)) {
                 $_SESSION['alert'] = [
                     'type' => 'success',
                     'title' => 'Thành công!',
@@ -98,15 +124,30 @@ class CoursesController extends Controller
                 $_SESSION['alert'] = [
                     'type' => 'error',
                     'title' => 'Lỗi!',
-                    'text' => 'Không thể thêm khóa học!'
+                    'text' => empty($errors) ? 'Không thể thêm khóa học!' : implode(' ', $errors)
                 ];
+            }
+
+            if (!empty($errors)) {
+                $categories = $this->courseModel->getCategories();
+                $this->view('admin/courses/add', [
+                    'title' => 'Thêm Khóa Học',
+                    'errors' => $errors,
+                    'formData' => $data,
+                    'categories' => $categories
+                ]);
+                return;
             }
 
             header('Location: /courses');
             exit;
         }
 
-        $this->view('admin/courses/add', ['title' => 'Thêm Khóa Học']);
+        $categories = $this->courseModel->getCategories();
+        $this->view('admin/courses/add', [
+            'title' => 'Thêm Khóa Học',
+            'categories' => $categories
+        ]);
     }
 
     // Trang chỉnh sửa khóa học
@@ -135,14 +176,18 @@ class CoursesController extends Controller
                 'description' => $_POST['description'] ?? '',
                 'price' => $_POST['price'] ?? 0,
                 'teacher' => $_POST['teacher'] ?? '',
-                'is_active' => isset($_POST['is_active']) ? 1 : 0
+                'category_id' => !empty($_POST['category_id']) ? (int)$_POST['category_id'] : null,
+                'is_active' => isset($_POST['is_active']) ? 1 : 0,
+                'image' => $course['image'] ?? null
             ];
 
             if ($uploadedImage) {
                 $data['image'] = $uploadedImage;
             }
 
-            if ($this->courseModel->updateCourse($id, $data)) {
+            $errors = $this->validateCourseData($data);
+
+            if (empty($errors) && $this->courseModel->updateCourse($id, $data)) {
                 $_SESSION['alert'] = [
                     'type' => 'success',
                     'title' => 'Thành công!',
@@ -152,17 +197,30 @@ class CoursesController extends Controller
                 $_SESSION['alert'] = [
                     'type' => 'error',
                     'title' => 'Lỗi!',
-                    'text' => 'Không thể cập nhật khóa học!'
+                    'text' => empty($errors) ? 'Không thể cập nhật khóa học!' : implode(' ', $errors)
                 ];
+            }
+
+            if (!empty($errors)) {
+                $categories = $this->courseModel->getCategories();
+                $this->view('admin/courses/update', [
+                    'title' => 'Chỉnh Sửa Khóa Học',
+                    'course' => array_merge($course, $data),
+                    'errors' => $errors,
+                    'categories' => $categories
+                ]);
+                return;
             }
 
             header('Location: /courses');
             exit;
         }
 
+        $categories = $this->courseModel->getCategories();
         $this->view('admin/courses/update', [
             'title' => 'Chỉnh Sửa Khóa Học',
-            'course' => $course
+            'course' => $course,
+            'categories' => $categories
         ]);
     }
 

@@ -29,6 +29,7 @@ require_once ROOT_DIR . '/app/views/admin/layouts/sidebar.php';
                                 <th scope="col" style="width: 100px;">Hình Ảnh</th>
                                 <th scope="col">Tên khóa học</th>
                                 <th scope="col">Giáo Viên</th>
+                                <th scope="col">Danh Mục</th>
                                 <th scope="col">Giá Tiền</th>
                                 <th scope="col">Trạng Thái</th>
                                 <th scope="col" class="text-end">Hành Động</th>
@@ -50,7 +51,21 @@ require_once ROOT_DIR . '/app/views/admin/layouts/sidebar.php';
                                         <td style="font-weight: 500; vertical-align: middle;"><?php echo htmlspecialchars($course['title']); ?></td>
                                         <td style="vertical-align: middle;"><?php echo htmlspecialchars($course['teacher'] ?? 'N/A'); ?></td>
                                         <td style="vertical-align: middle;">
-                                            <span class="text-success fw-semibold"><?php echo number_format($course['price'], 0, ',', '.'); ?> VNĐ</span>
+                                            <span class="badge bg-light text-dark">
+                                                <?php echo htmlspecialchars($course['category_name'] ?? 'Chưa phân loại'); ?>
+                                            </span>
+                                        </td>
+                                        <td style="vertical-align: middle;">
+                                            <span class="text-success fw-semibold">
+                                                <?php
+                                                $priceValue = $course['price'] ?? '';
+                                                if ($priceValue === '' || (is_numeric($priceValue) && (float)$priceValue == 0)) {
+                                                    echo 'Miễn phí';
+                                                } else {
+                                                    echo number_format((float)$priceValue, 0, ',', '.') . ' VNĐ';
+                                                }
+                                                ?>
+                                            </span>
                                         </td>
                                         <td style="vertical-align: middle;">
                                             <?php if ($course['is_active']): ?>
@@ -73,7 +88,7 @@ require_once ROOT_DIR . '/app/views/admin/layouts/sidebar.php';
                                 <?php endforeach; ?>
                             <?php else: ?>
                                 <tr>
-                                    <td colspan="6" class="text-center py-5">
+                                    <td colspan="7" class="text-center py-5">
                                         <div class="text-muted">
                                             <i class="fas fa-book-open mb-3" style="font-size: 48px;"></i>
                                             <h5>Không có khóa học nào</h5>
