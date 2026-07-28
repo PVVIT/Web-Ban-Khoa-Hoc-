@@ -1,17 +1,17 @@
 <?php
 
-require_once ROOT_DIR . '/app/models/UserModel.php';
+require_once ROOT_DIR . '/app/models/UsersModel.php';
 
 class AuthController extends Controller
 {
-    private $userModel;
+    private $usersModel;
 
     public function __construct()
     {
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
-        $this->userModel = new UserModel();
+        $this->usersModel = new UsersModel();
     }
 
     public function register()
@@ -39,11 +39,11 @@ class AuthController extends Controller
             }
 
             if (empty($data['errors'])) {
-                $existingUser = $this->userModel->findByEmail($email);
+                $existingUser = $this->usersModel->findByEmail($email);
                 if ($existingUser) {
                     $data['errors'][] = 'Email này đã được đăng ký.';
                 } else {
-                    $result = $this->userModel->create($fullname, $email, $password);
+                    $result = $this->usersModel->create($fullname, $email, $password, 'student');
                     if ($result) {
                         $_SESSION['alert'] = [
                             'type' => 'success',
@@ -89,7 +89,7 @@ class AuthController extends Controller
             }
 
             if (empty($data['errors'])) {
-                $user = $this->userModel->findByEmail($email);
+                $user = $this->usersModel->findByEmail($email);
                 if ($user && password_verify($password, $user['password'])) {
                     session_regenerate_id(true);
                     $_SESSION['user'] = $user;

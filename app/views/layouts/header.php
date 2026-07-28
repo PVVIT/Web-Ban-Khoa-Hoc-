@@ -52,7 +52,7 @@ if (!isset($title)) {
                 <div class="col-60 d-flex">
                     <nav id="main-menu">
                         <ul>
-                            <li class="menu-item-has-children"><a href="/">Home</a>
+                            <li><a href="/">Home</a>
                             </li>
                             <li><a href="/courses">Courses</a></li>
                             <li class="menu-item-has-children"><a href="#">Pages</a>
@@ -60,9 +60,7 @@ if (!isset($title)) {
                                     <li><a href="#">About</a></li>
                                 </ul>
                             </li>
-                            <li class="menu-item-has-children"><a href="#">Blog</a>
-                                <ul>
-                                </ul>
+                            <li><a href="#">Blog</a>
                             </li>
                             <li><a href="#">Contact</a></li>
                         </ul>

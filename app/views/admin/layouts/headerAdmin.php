@@ -148,6 +148,13 @@
             display: none;
         }
 
+        .header-user-role {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.75);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
         .header-dropdown-item {
             padding: 10px 20px;
             display: flex;
@@ -224,8 +231,11 @@
             </button>
             <div class="header-dropdown">
                 <button class="header-dropdown-toggle" type="button" id="userDropdown">
-                    <span class="header-user-name">Cindy Deitch</span>
-                    <div class="header-user-avatar">C</div>
+                    <span style="display: flex; flex-direction: column; align-items: flex-end;">
+                        <span class="header-user-name"><?php echo htmlspecialchars($_SESSION['user']['fullname'] ?? 'Admin'); ?></span>
+                        <span class="header-user-role"><?php echo htmlspecialchars(($_SESSION['user']['role'] ?? 'admin') === 'admin' ? 'Quản trị viên' : ($_SESSION['user']['role'] ?? 'admin')); ?></span>
+                    </span>
+                    <div class="header-user-avatar"><?php echo strtoupper(substr($_SESSION['user']['fullname'] ?? 'A', 0, 1)); ?></div>
                     <i class="fas fa-chevron-down" style="font-size: 12px; opacity: 0.8;"></i>
                 </button>
                 <div class="header-dropdown-menu" id="userDropdownMenu">

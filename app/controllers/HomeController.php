@@ -5,7 +5,7 @@ class HomeController extends Controller
     {
         $data = [
             'title' => 'Trang chủ',
-            'message' => 'Chào mừng bạn đến với trang quản lý học sinh.'
+            'content' => 'Chào mừng bạn đến với PLV !',
         ];
 
         $this->view('/home/index', $data);

@@ -33,28 +33,28 @@ class CategoriesController extends Controller
         return trim($text, '-');
     }
 
-   private function validateCategoryData($data)
-{
-    $errors = [];
+    private function validateCategory($data)
+    {
+        $errors = [];
 
-    if (trim($data['name'] ?? '') === '') {
-        $errors[] = 'Tên danh mục không được để trống.';
+        if (trim($data['name'] ?? '') === '') {
+            $errors[] = 'Tên danh mục không được để trống.';
+        }
+
+        if (trim($data['description'] ?? '') === '') {
+            $errors[] = 'Mô tả danh mục không được để trống.';
+        }
+
+        $image = $data['image'] ?? null;
+
+        if ($image === false) {
+            $errors[] = 'File ảnh không hợp lệ. Chỉ chấp nhận JPG, PNG, GIF, WEBP.';
+        } elseif ($image === null || trim($image) === '') {
+            $errors[] = 'Ảnh không được để trống.';
+        }
+
+        return $errors;
     }
-
-    if (trim($data['description'] ?? '') === '') {
-        $errors[] = 'Mô tả danh mục không được để trống.';
-    }
-
-    $image = $data['image'] ?? null;
-
-    if ($image === false) {
-        $errors[] = 'File ảnh không hợp lệ. Chỉ chấp nhận JPG, PNG, GIF, WEBP.';
-    } elseif ($image === null || trim($image) === '') { 
-        $errors[] = 'Ảnh không được để trống.';
-    }
-
-    return $errors;
-}
 
     private function handleImageUpload($file)
     {
@@ -80,6 +80,18 @@ class CategoriesController extends Controller
         }
 
         return false;
+    }
+
+    private function deleteImageFile($imagePath)
+    {
+        if (empty($imagePath)) {
+            return;
+        }
+
+        $fullPath = ROOT_DIR . '/public' . $imagePath;
+        if (is_file($fullPath)) {
+            unlink($fullPath);
+        }
     }
 
     public function index()
@@ -117,7 +129,7 @@ class CategoriesController extends Controller
                 'is_active' => $isActive
             ];
 
-            $errors = $this->validateCategoryData($data);
+            $errors = $this->validateCategory($data);
 
             if (empty($errors) && $this->categoryModel->createCategory($data)) {
                 $_SESSION['alert'] = [
@@ -178,9 +190,13 @@ class CategoriesController extends Controller
                 $data['image'] = $uploadedImage;
             }
 
-            $errors = $this->validateCategoryData($data);
+            $errors = $this->validateCategory($data);
 
             if (empty($errors) && $this->categoryModel->updateCategory($id, $data)) {
+                if ($uploadedImage && !empty($category['image'])) {
+                    $this->deleteImageFile($category['image']);
+                }
+
                 $_SESSION['alert'] = [
                     'type' => 'success',
                     'title' => 'Thành công!',

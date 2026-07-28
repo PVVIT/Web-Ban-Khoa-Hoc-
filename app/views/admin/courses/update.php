@@ -33,7 +33,7 @@ require_once ROOT_DIR . '/app/views/admin/layouts/sidebar.php';
                     <form method="POST" action="" enctype="multipart/form-data">
                         <div class="form-group mb-4">
                             <label for="title" style="font-weight: 600; color: #333;">Tên Khóa Học</label>
-                            <input type="text" class="form-control" id="title" name="title" required style="padding: 12px 16px;" value="<?php echo htmlspecialchars($course['title'] ?? ''); ?>">
+                            <input type="text" class="form-control" id="title" name="title"  style="padding: 12px 16px;" value="<?php echo htmlspecialchars($course['title'] ?? ''); ?>">
                         </div>
 
                         <div class="form-group mb-4">
@@ -43,7 +43,7 @@ require_once ROOT_DIR . '/app/views/admin/layouts/sidebar.php';
 
                         <div class="form-group mb-4">
                             <label for="price" style="font-weight: 600; color: #333;">Giá (VNĐ)</label>
-                            <input type="number" class="form-control" id="price" name="price" required style="padding: 12px 16px;" value="<?php echo htmlspecialchars($course['price'] ?? ''); ?>">
+                            <input type="number" class="form-control" id="price" name="price"  style="padding: 12px 16px;" value="<?php echo htmlspecialchars($course['price'] ?? ''); ?>">
                         </div>
 
                         <div class="form-group mb-4">

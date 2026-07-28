@@ -126,19 +126,10 @@ $currentSegment = explode('/', $currentPath)[0] ?? '';
 $dashboardActive = $currentSegment === 'dashboard' ? 'active' : '';
 $categoriesActive = $currentSegment === 'categories' ? 'active' : '';
 $coursesActive = $currentSegment === 'courses' ? 'active' : '';
+$usersActive = $currentSegment === 'users' ? 'active' : '';
 ?>
 
 <aside class="sidebar">
-    <!-- Logo -->
-    <a href="/" class="sidebar-logo">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-            <line x1="9" y1="9" x2="15" y2="9"></line>
-            <line x1="9" y1="15" x2="15" y2="15"></line>
-        </svg>
-        <span class="sidebar-logo-text">Course Management</span>
-    </a>
-
     <!-- Main Menu -->
     <ul class="sidebar-menu">
         <li class="sidebar-menu-item">
@@ -163,9 +154,9 @@ $coursesActive = $currentSegment === 'courses' ? 'active' : '';
         </li>
 
         <li class="sidebar-menu-item">
-            <a href="#" class="sidebar-menu-link">
+            <a href="/users" class="sidebar-menu-link <?php echo $usersActive; ?>">
                 <i class="fas fa-cube"></i>
-                <span>Virtual Reality</span>
+                <span>Users</span>
             </a>
         </li>
         <li class="sidebar-menu-item">

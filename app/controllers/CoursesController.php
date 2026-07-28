@@ -59,6 +59,18 @@ class CoursesController extends Controller
         return false;
     }
 
+    private function deleteImageFile($imagePath)
+    {
+        if (empty($imagePath)) {
+            return;
+        }
+
+        $fullPath = ROOT_DIR . '/public' . $imagePath;
+        if (is_file($fullPath)) {
+            unlink($fullPath);
+        }
+    }
+
     // Trang quản lý khóa học dành cho admin
     public function index()
     {
@@ -188,6 +200,10 @@ class CoursesController extends Controller
             $errors = $this->validateCourseData($data);
 
             if (empty($errors) && $this->courseModel->updateCourse($id, $data)) {
+                if ($uploadedImage && !empty($course['image'])) {
+                    $this->deleteImageFile($course['image']);
+                }
+
                 $_SESSION['alert'] = [
                     'type' => 'success',
                     'title' => 'Thành công!',
